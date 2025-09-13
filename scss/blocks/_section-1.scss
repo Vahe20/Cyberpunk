@@ -1,0 +1,110 @@
+@use '../helpers'as *;
+
+.section-1 {
+    position: relative;
+    overflow: hidden;
+
+    height: 1000px;
+
+
+    &__slider {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+
+        &-slide {
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            position: absolute;
+            background-size: cover;
+            background-position: center;
+            animation: slideAnimation 12s infinite;
+
+            &:nth-child(1) {
+                background-image: url(../../images/11.jpg);
+                animation-delay: 0s;
+            }
+
+            &:nth-child(2) {
+                background-image: url(../../images/2.jpg);
+                animation-delay: 4s;
+            }
+
+            &:nth-child(3) {
+                background-image: url(../../images/3.jpg);
+                animation-delay: 8s;
+            }
+
+            @keyframes slideAnimation {
+                0% {
+                    opacity: 0;
+                }
+
+                16% {
+                    opacity: 1;
+                }
+
+                33% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0;
+                }
+
+                100% {
+                    opacity: 0;
+                }
+            }
+        }
+    }
+
+    &__block {
+        position: absolute;
+        right: rem(76);
+        bottom: 0;
+
+        background-color: var(--yellow);
+        padding: 70px;
+        clip-path: polygon(10% 5%,
+                100% 5%,
+                100% 90%,
+                90% 100%,
+                0% 100%,
+                0% 20%);
+
+        h2 {
+            width: rem(484);
+        }
+
+        &-button {
+            @include fluid-text(24, 20);
+        }
+    }
+}
+
+
+@include mobile {
+    .section-1 {
+        &__block {
+            right: rem(46);
+            left: rem(46);
+
+            h2 {
+                width: rem(300);
+            }
+        }
+    }
+}
+
+@include mobile-s {
+    .section-1 {
+        &__block {
+            right: rem(0);
+            left: rem(0);
+            padding: 50px;
+        }
+    }
+}

@@ -1,0 +1,47 @@
+@use 'helpers' as *;
+
+body {
+    @include fluid-text(18, 16);
+
+    font-family: var(--font-family);
+    color: var(--dark);
+}
+
+.container {
+    @include min-max(320px, 100%);
+}
+
+.wrap {
+    @include min-max(296px, 1280px);
+    padding-inline: 12px;
+}
+
+button {
+    @include btn(var(--dark), var(--yellow), 16px, 58px);
+
+    font-weight: 700;
+}
+
+h1,
+h2,
+h4,
+h5,
+h6 {
+    @include fluid-text(62, 30);
+
+    font-weight: 400;
+    line-height: normal;
+    font-family: var(--second-family);
+}
+
+h3 {
+    @include fluid-text(24, 20);
+
+    color: var(--blue);
+    font-weight: 700;
+}
+
+p,
+a {
+    @include fluid-text(18, 16);
+}

@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    padding-top: 20px;
+
+    .wrap {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        position: relative;
+
+        .img {
+            position: absolute;
+            right: 5%;
+            bottom: 13%;
+        }
+    }
+
+    &__social {
+        @include flex-center();
+
+        &-list {
+            display: flex;
+            gap: 40px;
+        }
+    }
+}
+
+@include mobile {
+    .header {
+        .wrap {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+}
